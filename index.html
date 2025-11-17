@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeLab Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Runtime error overlay: show uncaught errors and unhandled rejections in the page
+      (function () {
+        function renderError(message, stack) {
+          try {
+            var root = document.getElementById('root');
+            if (!root) return;
+            var pre = document.createElement('pre');
+            pre.style.whiteSpace = 'pre-wrap';
+            pre.style.margin = '0';
+            pre.style.padding = '16px';
+            pre.style.background = '#2b0000';
+            pre.style.color = '#fff';
+            pre.style.fontFamily = 'monospace';
+            pre.textContent = message + (stack ? '\n\n' + stack : '');
+            root.innerHTML = '';
+            root.appendChild(pre);
+          } catch (e) {
+            // ignore
+          }
+        }
+
+        window.addEventListener('error', function (ev) {
+          var msg = (ev && ev.message) || String(ev || 'Unknown error');
+          var stack = ev && ev.error && ev.error.stack;
+          renderError('Uncaught Error: ' + msg, stack);
+          // also log to console
+          console.error(ev.error || ev.message || ev);
+        });
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var reason = ev && ev.reason;
+          var msg = (reason && reason.message) || String(reason || 'Unhandled Rejection');
+          var stack = reason && reason.stack;
+          renderError('Unhandled Rejection: ' + msg, stack);
+          console.error('Unhandled Rejection', reason);
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
